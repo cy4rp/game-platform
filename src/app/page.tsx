@@ -1,5 +1,5 @@
-import CarouselHome from "@/components/platform/CarouselHome";
+import ShowcaseHome from "@/components/platform/showcase/ShowcaseHome";
 
 export default function Home() {
-  return <CarouselHome />;
+  return <ShowcaseHome />;
 }
