@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { bebasNeue, barlowCondensed, ibmPlexMono } from "@/components/shared/fonts";
 import "./globals.css";
-import Footer from "@/components/overlay/Footer";
 
 
 export const metadata: Metadata = {
-  title: "Stylized Components — by Cortiz",
+  title: "PLAYGRID — Web Game Platform",
   description:
-    "A collection of real-time, anime-inspired rendering systems for the web, built with React Three Fiber and custom GLSL.",
+    "インストール不要、ブラウザですぐ遊べるWebゲームプラットフォーム。スマホ・PC対応。",
 };
 
 export default function RootLayout({
@@ -16,12 +15,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="ja">
       <body
         className={`${bebasNeue.variable} ${barlowCondensed.variable} ${ibmPlexMono.variable} antialiased`}
       >
         {children}
-        <Footer />
       </body>
     </html>
   );
