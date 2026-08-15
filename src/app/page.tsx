@@ -1,205 +1,114 @@
 import Link from "next/link";
-import styles from "./home.module.css";
-
-const GITHUB_REPO = "https://github.com/cortiz2894/stylized-components";
-const YOUTUBE_CHANNEL = "https://www.youtube.com/@cortizdev?sub_confirmation=1";
-
-interface Demo {
-  href: string;
-  index: string;
-  title: string;
-  description: string;
-  video: string;
-  /** Breakdown video for this component. */
-  tutorial: string;
-  tags: string[];
-  glyph: React.ReactNode;
-}
-
-const DEMOS: Demo[] = [
-  {
-    href: "/water",
-    index: "01",
-    title: "Water — Anime Style",
-    video: "/assets/demos/demo-water.mp4",
-    tutorial: "https://youtu.be/v5YoO8gPYPQ",
-    description:
-      "Cel-shaded water built on a Voronoi ramp, with hard-edged ripple rings, a GPU wave simulation and a screen-space intersection glow where objects break the surface.",
-    tags: ["Voronoi", "PDE Wave Sim", "Depth Intersection", "Ripples"],
-    glyph: (
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 18 18"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.2"
-      >
-        <path d="M1 6c2.5-2.4 4-2.4 6.5 0S13.5 8.4 17 6" />
-        <path d="M1 11c2.5-2.4 4-2.4 6.5 0s5.5 2.4 9.5 0" />
-      </svg>
-    ),
-  },
-  {
-    href: "/grass",
-    index: "02",
-    title: "Stylized Grass",
-    video: "/assets/demos/demo-grass.mp4",
-    tutorial: "https://www.youtube.com/watch?v=Pqyu7-DDmOM",
-    description:
-      "A wind-animated field of instanced blades and flowers, with procedural dirt blending, grass trampled flat around rocks, backlit translucency and per-blade shadows.",
-    tags: ["Instancing", "Colormap Blend", "Translucency", "Sky Presets"],
-    glyph: (
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 18 18"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.2"
-      >
-        <path d="M9 16V7" />
-        <path d="M9 10C7 9 5.5 6.5 5.5 3.5 7.5 4.5 9 7 9 10Z" />
-        <path d="M9 11c2-1 3.5-3.5 3.5-6.5C10.5 5.5 9 8 9 11Z" />
-        <path d="M2 16h14" />
-      </svg>
-    ),
-  },
-];
+import { GAMES } from "@/platform/games";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <span className={styles.cornerTL} />
-      <span className={styles.cornerTR} />
+    <div className="min-h-dvh bg-[#0a0a0a] text-neutral-100">
+      <header className="sticky top-0 z-50 border-b border-neutral-800 bg-[#0a0a0a]/90 backdrop-blur">
+        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
+          <Link
+            href="/"
+            className="font-mono text-sm font-semibold tracking-[0.3em]"
+          >
+            PLAYGRID
+          </Link>
+          <span className="font-mono text-[10px] tracking-[0.25em] text-neutral-500">
+            WEB GAME PLATFORM
+          </span>
+        </div>
+      </header>
 
-      <div className={styles.inner}>
-        <header>
-          <div className={styles.eyebrow}>
-            <span className={styles.eyebrowRule} />
-            <span>Open source / React Three Fiber</span>
-          </div>
-
-          <h1 className={styles.title}>
-            Stylized Components
-            <br />
-            <span className={styles.titleDim}>by Cortiz</span>
-          </h1>
-
-          {/* <p className={styles.lead}>
-             Written in custom
-            GLSL, no baked textures, no black boxes.
-          </p> */}
-
-          <p className={styles.lead}>
-            A growing collection of real-time, anime-inspired rendering systems
-            for the web — each one a self-contained component you can drop into
-            your own scene and drive from a control panel.
-            <br /> <br /> All of it is free and open source. If it helps you,
-            the best way to support the work is to{" "}
-            <a
-              className={styles.inlineLink}
-              href={YOUTUBE_CHANNEL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              subscribe on YouTube
-            </a>{" "}
-            — it costs nothing — and follow along on the socials below.
+      <main className="mx-auto max-w-5xl px-4 pb-24">
+        <section className="py-10 sm:py-14">
+          <p className="mb-3 flex items-center gap-3 font-mono text-[10px] tracking-[0.25em] text-neutral-500">
+            <span className="inline-block h-px w-10 bg-neutral-700" />
+            BROWSER GAMES / NO DOWNLOAD
           </p>
-        </header>
+          <h1 className="text-4xl font-semibold leading-tight sm:text-5xl">
+            すぐ遊べる、
+            <br className="sm:hidden" />
+            ブラウザゲーム。
+          </h1>
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-neutral-400">
+            インストール不要。スマホでもPCでも、タップひとつでゲームが始まります。
+          </p>
+        </section>
 
-        <div className={styles.grid}>
-          {DEMOS.map((demo) => (
-            // An <article>, not a <Link>: the card now holds its own links, and
-            // an anchor can't legally nest inside another anchor.
-            <article key={demo.href} className={styles.card}>
-              {/* Muted + loop + playsInline is what lets this autoplay without
-                  any client JS, so the page stays a server component. */}
-              <video
-                className={styles.media}
-                src={demo.video}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-hidden
-              />
-              {/* Scrim: the copy has to stay readable over whatever frame the
-                  video happens to be on. */}
-              <span className={styles.scrim} />
-
-              <span className={styles.index}>{demo.index}</span>
-
-              {/* <span className={styles.glyph}>{demo.glyph}</span> */}
-
-              <h2 className={styles.cardTitle}>{demo.title}</h2>
-              <p className={styles.cardText}>{demo.description}</p>
-
-              {/* <span className={styles.rule} /> */}
-
-              <div className={styles.actions}>
-                <Link href={demo.href} className={styles.actionPrimary}>
-                  View demo
-                  <svg
-                    className={styles.arrow}
-                    width="18"
-                    height="10"
-                    viewBox="0 0 18 10"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.2"
-                  >
-                    <path d="M0 5h16M12 1l4 4-4 4" />
-                  </svg>
+        <section aria-label="ゲーム一覧">
+          <h2 className="mb-4 font-mono text-xs tracking-[0.25em] text-neutral-500">
+            GAMES — {GAMES.length}
+          </h2>
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {GAMES.map((game, i) => (
+              <article
+                key={game.slug}
+                className="group overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-950 transition hover:border-neutral-600"
+              >
+                <Link href={`/games/${game.slug}`} className="block">
+                  <div className="relative aspect-video overflow-hidden">
+                    <video
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      src={game.video}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                      aria-hidden
+                    />
+                    <span className="absolute left-3 top-3 rounded-full bg-black/60 px-2 py-1 font-mono text-[10px] tracking-widest text-neutral-300">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  </div>
                 </Link>
 
-                <a
-                  className={styles.action}
-                  href={demo.tutorial}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.2"
+                <div className="flex flex-col gap-3 p-4">
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="text-lg font-semibold">{game.title}</h3>
+                    <div className="flex shrink-0 gap-1.5 pt-1">
+                      {game.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full border border-neutral-700 px-2 py-0.5 font-mono text-[9px] tracking-widest text-neutral-400"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <p className="text-sm leading-relaxed text-neutral-400">
+                    {game.description}
+                  </p>
+                  <Link
+                    href={`/games/${game.slug}`}
+                    className="mt-1 inline-flex h-11 items-center justify-center rounded-full bg-neutral-100 font-mono text-xs font-semibold tracking-[0.2em] text-black transition hover:bg-white"
                   >
-                    <rect x="1" y="3" width="14" height="10" rx="2.5" />
-                    <path
-                      d="M6.8 6.2v3.6L10 8z"
-                      fill="currentColor"
-                      stroke="none"
-                    />
-                  </svg>
-                  Tutorial
-                </a>
+                    PLAY
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      </main>
 
-                <a
-                  className={styles.action}
-                  href={GITHUB_REPO}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 16 16"
-                    fill="currentColor"
-                  >
-                    <path d="M8 .2a8 8 0 0 0-2.5 15.6c.4.07.55-.17.55-.38v-1.34C3.84 14.5 3.4 13 3.4 13c-.36-.9-.88-1.15-.88-1.15-.72-.5.05-.48.05-.48.8.06 1.22.82 1.22.82.7 1.2 1.85.86 2.3.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.14.46.55.38A8 8 0 0 0 8 .2z" />
-                  </svg>
-                  GitHub
-                </a>
-              </div>
-            </article>
-          ))}
+      <footer className="border-t border-neutral-800 py-6">
+        <div className="mx-auto flex max-w-5xl flex-col items-center gap-1 px-4 text-center font-mono text-[10px] tracking-[0.2em] text-neutral-500">
+          <span>PLAYGRID — WEB GAME PLATFORM</span>
+          <span>
+            3D components by{" "}
+            <a
+              href="https://github.com/cortiz2894/stylized-components"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-neutral-300"
+            >
+              Christian Ortiz (Cortiz)
+            </a>{" "}
+            — MIT License
+          </span>
         </div>
-      </div>
+      </footer>
     </div>
   );
 }
